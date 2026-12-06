@@ -14,11 +14,13 @@ public class Ship : MonoBehaviour
         {
             GameManager.instance.GivePoints(points);
             ObjectPool.instance.Remove(gameObject);
+            SaveManager.instance.currentEnemies.Remove(gameObject);
         }
 
         if (transform.position.y <= -8)
         {
             ObjectPool.instance.Remove(gameObject);
+            SaveManager.instance.currentEnemies.Remove(gameObject);
         }
     }
 

@@ -637,6 +637,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   moveAction: {fileID: -1680190386980627800, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   shootAction: {fileID: -2099379676528639254, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  saveAction: {fileID: 2983236113385032936, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  loadAction: {fileID: 5465261306804233528, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   worldBounds:
   - -11.5
   - 11.5
@@ -793,6 +795,7 @@ GameObject:
   - component: {fileID: 1351486565}
   - component: {fileID: 1351486564}
   - component: {fileID: 1351486563}
+  - component: {fileID: 1351486566}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -835,6 +838,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9196b49eeb01e894280adf9b41fe396c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
+  prefabRegistry:
+  - prefabID: enemy
+    prefab: {fileID: 1777847569894280162, guid: 4f57f3080603f90478b31f6d3c8c2306, type: 3}
 --- !u!4 &1351486565
 Transform:
   m_ObjectHideFlags: 0
@@ -850,6 +856,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1351486566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1351486562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c9e119a548081f4b9286cac875b20d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveManager
+  currentEnemies: []
 --- !u!1 &1731268307
 GameObject:
   m_ObjectHideFlags: 0

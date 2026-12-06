@@ -60,6 +60,7 @@ public class GameManager : MonoBehaviour
                     .AssignHealth(4)
                     .Build(spawns[spawn].position, enemyPrefab.transform.rotation);
                 tankShip.Move();
+                SaveManager.instance.currentEnemies.Add(tankShip.gameObject);
             }
             else
             {
@@ -71,6 +72,7 @@ public class GameManager : MonoBehaviour
                     .AssignHealth(1)
                     .Build(spawns[spawn].position, enemyPrefab.transform.rotation);
                 fastShip.Move();
+                SaveManager.instance.currentEnemies.Add(fastShip.gameObject);
             }
         }
     }
@@ -78,6 +80,12 @@ public class GameManager : MonoBehaviour
     public void GivePoints(int points)
     {
         currentPoints += points;
+        pointsText.text = "Points: " + currentPoints.ToString();
+    }
+
+    public void SetPoints(int points)
+    {
+        currentPoints = points;
         pointsText.text = "Points: " + currentPoints.ToString();
     }
 }
